@@ -1,0 +1,666 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Elodie ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  overflow-x: hidden;
+  background: #210d17;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+/* FLOATING HEARTS */
+
+.heart-particle {
+  position: fixed;
+  top: -40px;
+  pointer-events: none;
+  z-index: 10;
+  animation: heartFall linear forwards;
+  opacity: .65;
+}
+
+@keyframes heartFall {
+  to {
+    transform: translateY(110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+/* OPENING SCREEN */
+
+#opening {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 30px 20px;
+  color: #fff0e7;
+  background:
+    radial-gradient(ellipse at 50% 42%, #713348 0%, transparent 55%),
+    linear-gradient(145deg, #1c0912, #451b2b, #180810);
+  position: relative;
+}
+
+.opening-small {
+  color: #e7c28e;
+  font-size: 10px;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  margin-bottom: 25px;
+}
+
+#opening h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(55px, 13vw, 95px);
+  font-weight: 400;
+  letter-spacing: 3px;
+}
+
+.opening-subtitle {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 23px;
+  font-style: italic;
+  color: #e9c8c0;
+  margin-top: 12px;
+}
+
+.opening-heart {
+  font-size: 65px;
+  margin: 48px 0;
+  color: #f5a9bf;
+  filter: drop-shadow(0 0 20px #f5a9bf);
+  animation: heartbeat 1.6s infinite;
+}
+
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.18); }
+}
+
+.gold-button {
+  border: 1px solid #f0d2a7;
+  color: #321523;
+  background: linear-gradient(135deg, #f3d9b3, #c99b68);
+  padding: 17px 34px;
+  border-radius: 40px;
+  font-size: 11px;
+  letter-spacing: 2px;
+  transition: .3s;
+  box-shadow: 0 0 25px #e7c28e35;
+}
+
+.gold-button:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 0 35px #e7c28e77;
+}
+
+/* PAGE ONE */
+
+#firstPage {
+  display: none;
+  background:
+    radial-gradient(circle at 10% 5%, #f0dfcf, transparent 40%),
+    #f8efe5;
+  min-height: 100vh;
+  padding: 75px 18px 90px;
+  color: #49332e;
+}
+
+.first-card {
+  max-width: 760px;
+  margin: auto;
+  padding: clamp(25px, 7vw, 70px);
+  background: rgba(255,255,255,.72);
+  border: 1px solid #e8d5c3;
+  box-shadow: 0 20px 70px #58351d18;
+  border-radius: 5px;
+}
+
+.first-label {
+  color: #ad825e;
+  font-size: 10px;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  text-align: center;
+  margin-bottom: 22px;
+}
+
+.first-card h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(42px, 9vw, 65px);
+  font-weight: 400;
+  text-align: center;
+  margin-bottom: 42px;
+  color: #583b37;
+}
+
+.first-card p {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(19px, 4vw, 22px);
+  line-height: 1.9;
+  margin-bottom: 25px;
+  color: #604942;
+  text-align: left;
+}
+
+.first-signature {
+  margin-top: 48px;
+  text-align: center;
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 27px;
+  line-height: 1.8;
+  color: #a06c65;
+}
+
+/* SECRET INVITATION */
+
+#secretInvitation {
+  margin: 65px auto 0;
+  max-width: 760px;
+  text-align: center;
+  padding: 55px 20px 30px;
+  border-top: 1px solid #dec9b6;
+}
+
+.secret-small {
+  color: #a17a70;
+  font-size: 10px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  margin-bottom: 18px;
+}
+
+#secretInvitation h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 400;
+  font-size: clamp(35px, 8vw, 52px);
+  color: #583b37;
+  margin-bottom: 12px;
+}
+
+#secretInvitation p {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 20px;
+  color: #8d6d66;
+  margin-bottom: 35px;
+}
+
+/* ENVELOPE */
+
+.envelope-button {
+  position: relative;
+  width: 205px;
+  height: 145px;
+  display: block;
+  margin: 35px auto 15px;
+  background: transparent;
+  border: none;
+  perspective: 900px;
+  filter: drop-shadow(0 12px 18px #8c627133);
+}
+
+.envelope-body {
+  position: absolute;
+  inset: 0;
+  background: #d8b7c8;
+  border-radius: 5px;
+  overflow: hidden;
+  box-shadow: 0 0 30px #b77e9b55;
+}
+
+.envelope-body::before {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  border-left: 102px solid #cda3b9;
+  border-right: 103px solid #cda3b9;
+  border-top: 82px solid transparent;
+  z-index: 2;
+}
+
+.envelope-flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  border-left: 102px solid transparent;
+  border-right: 103px solid transparent;
+  border-top: 83px solid #eddae5;
+  transform-origin: top center;
+  transition: transform 1s ease;
+  z-index: 4;
+}
+
+.envelope-seal {
+  position: absolute;
+  left: 83px;
+  top: 52px;
+  font-size: 37px;
+  color: #9e5777;
+  z-index: 5;
+  transition: .5s;
+}
+
+.envelope-button:hover {
+  transform: translateY(-5px);
+}
+
+.envelope-button.open .envelope-flap {
+  transform: rotateX(180deg);
+}
+
+.envelope-button.open .envelope-seal {
+  opacity: 0;
+  transform: scale(.4);
+}
+
+.envelope-hint {
+  font-size: 11px !important;
+  letter-spacing: 2px;
+  color: #a17a70 !important;
+  margin-top: 25px;
+}
+
+/* PAGE TWO */
+
+#secondPage {
+  display: none;
+  min-height: 100vh;
+  padding: 75px 18px 60px;
+  color: #f3eafa;
+  background:
+    radial-gradient(ellipse at 50% 0%, #594071 0%, transparent 55%),
+    linear-gradient(155deg, #171020, #2b1c3d, #171020);
+}
+
+.second-card {
+  max-width: 760px;
+  margin: auto;
+  padding: clamp(25px, 7vw, 70px);
+  border: 1px solid #c9a8ef3c;
+  background: rgba(255,255,255,.045);
+  border-radius: 8px;
+  box-shadow: 0 20px 75px #00000035;
+}
+
+.second-label {
+  color: #cbb0ef;
+  font-size: 10px;
+  text-align: center;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  margin-bottom: 23px;
+}
+
+.second-card h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(45px, 10vw, 72px);
+  text-align: center;
+  font-weight: 400;
+  color: #e7d6fa;
+  margin-bottom: 15px;
+}
+
+.second-subtitle {
+  text-align: center;
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 21px;
+  color: #cbb5e6;
+  margin-bottom: 45px;
+}
+
+.second-card p {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(19px, 4vw, 22px);
+  line-height: 1.9;
+  margin-bottom: 25px;
+  color: #e9e0f1;
+}
+
+.second-ending {
+  text-align: center;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(26px, 6vw, 34px);
+  color: #e5c8fa;
+  line-height: 1.7;
+  margin-top: 55px;
+}
+
+.second-footer {
+  text-align: center;
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  color: #bca3d6;
+  padding: 45px 15px 20px;
+  font-size: 19px;
+}
+
+/* TRANSITIONS */
+
+.page-enter {
+  animation: pageEnter 1.3s ease both;
+}
+
+@keyframes pageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- OPENING -->
+
+<section id="opening">
+  <div class="opening-small">A little surprise, made with love</div>
+
+  <h1>Elodie</h1>
+
+  <div class="opening-subtitle">
+    A thousand words, all for you.
+  </div>
+
+  <div class="opening-heart">♥</div>
+
+  <button class="gold-button" onclick="openFirstPage()">
+    OPEN YOUR LETTER ♡
+  </button>
+</section>
+
+
+<!-- FIRST PAGE: TO MY ELODIE -->
+
+<section id="firstPage">
+
+  <article class="first-card page-enter">
+
+    <div class="first-label">
+      A letter from my heart
+    </div>
+
+    <h2>To My Elodie ♡</h2>
+
+    <p>
+      My beautiful Elodie,
+    </p>
+
+    <p>
+      I honestly don’t think words will ever be enough to explain just how much you mean to me, but that doesn’t mean I’m going to stop trying. I want you to understand just how special you are to me, how much I appreciate you, and how grateful I am that out of all the people in this world, I get to call you my girl. Sometimes I find myself thinking about how lucky I am to have you in my life, and how you’ve become such an important part of my days. You probably don’t even realise how much happiness you bring me simply by being yourself. Even the smallest things you do can make my entire day better, whether it’s a message from you, hearing about your day, seeing you smile, laughing together or just getting to spend time beside you. Those moments might seem ordinary to you, but to me they’re memories I genuinely treasure.
+    </p>
+
+    <p>
+      I want you to know that I don’t just love you for the happy moments or for the times when everything is easy. I care about you as a person, about your feelings, your thoughts, your worries, your dreams and everything that makes you who you are. I want to understand you, listen to you and always make an effort to see things from your side. Your feelings matter to me, your happiness matters to me, and I never want you to feel like you have to pretend to be okay around me. You deserve to be listened to, understood, respected and appreciated, not only on the days when you’re smiling but on the days when things feel a little harder too. I want you to feel comfortable being completely yourself around me, because you never need to be anyone other than the person you already are.
+    </p>
+
+    <p>
+      There are so many little things about us that I hold close to my heart. Every laugh we’ve shared, every time we’ve made memories together, every conversation that made me smile and every moment where simply being around you was enough to make me happy. I wish I could somehow show you how those memories look through my eyes, because I think then you’d understand why they mean so much to me. I don’t need every day to be extraordinary. I don’t need expensive things, perfect plans or some huge adventure to feel happy. Sometimes all I really want is another day with you, another opportunity to make you smile, another memory to look back on and another reason to be grateful that you’re in my life.
+    </p>
+
+    <p>
+      I also want you to know that I never want you to question your worth or how much you deserve to be loved. You are so much more than you sometimes give yourself credit for, and I hope you never forget that. I hope you see yourself with even a little of the appreciation I have for you. I hope you recognise how important you are, how much you deserve kindness and how much you deserve to be happy. I want to celebrate your achievements, encourage you when you doubt yourself, listen when you need someone and remind you of how capable you are when you forget it yourself. I want to be someone who adds happiness to your life, someone who makes you feel appreciated and someone who never makes you feel that your feelings are unimportant.
+    </p>
+
+    <p>
+      I know that no relationship is perfect, and I don’t expect us to have everything figured out all the time. We’re both learning, growing and understanding each other along the way. What matters to me is that we continue to treat each other with patience, honesty, kindness and respect. I want us to keep making memories, keep discovering new things about each other and keep finding reasons to smile together. I don’t want to take the little moments for granted, because one day those little moments will be the memories we look back on and smile about. I want to keep creating those memories with you.
+    </p>
+
+    <p>
+      If I could give you one thing, it would be the ability to see yourself through my eyes for just a moment. You’d see someone who means an incredible amount to me. Someone whose smile can brighten an ordinary day. Someone I am proud to have in my life. Someone I genuinely care about, not just because of what she does for me, but simply because of who she is. I hope this little letter reminds you that you never have to earn my appreciation by being perfect. You deserve kindness and care simply for being you.
+    </p>
+
+    <p>
+      Thank you for being Elodie. Thank you for the memories, the laughter, the conversations, the affection and all the little things that have made our time together so special. Thank you for being someone I can look forward to seeing, someone I can think about during an ordinary day and someone who has brought so much meaning into my life. I hope I can continue showing you how much you mean to me through my actions, not just through words on a screen.
+    </p>
+
+    <p>
+      And finally, I want you to remember one thing: you are genuinely loved, deeply appreciated and incredibly important to me. No paragraph, no website and no amount of words could ever completely capture what you mean to me, but I hope this comes close. If you ever come back and read this again, I hope it reminds you of how much I care about you and how grateful I am for you.
+    </p>
+
+    <p>
+      I love you, Elodie. More than I could ever fit into a letter, and more than these words could ever properly explain.
+    </p>
+
+    <div class="first-signature">
+      Always yours,<br>
+      ❤️
+    </div>
+
+  </article>
+
+
+  <!-- ENVELOPE INVITATION -->
+
+  <div id="secretInvitation">
+
+    <div class="secret-small">
+      Before you go...
+    </div>
+
+    <h3>And also one more thing...</h3>
+
+    <p>
+      I saved another little chapter just for you.
+    </p>
+
+    <button class="envelope-button"
+            id="envelopeButton"
+            onclick="openSecondPage()"
+            aria-label="Open the second letter">
+
+      <div class="envelope-body">
+        <div class="envelope-flap"></div>
+        <div class="envelope-seal">♥</div>
+      </div>
+
+    </button>
+
+    <p class="envelope-hint">
+      OPEN THE ENVELOPE ♡
+    </p>
+
+  </div>
+
+</section>
+
+
+<!-- SECOND PAGE: OUR LITTLE WORLD -->
+
+<section id="secondPage">
+
+  <article class="second-card page-enter">
+
+    <div class="second-label">
+      A little chapter of us
+    </div>
+
+    <h2>Our Little World ❤️</h2>
+
+    <div class="second-subtitle">
+      All the silly moments that mean everything.
+    </div>
+
+    <p>
+      Elodie, you know what I think is one of my favourite things about us? It’s not just the big moments, the special days or the occasions where we get to do something exciting together. It’s the little things. It’s the silly conversations, the random laughter, the moments where neither of us can stop laughing over something that probably wouldn’t even make sense to anyone else. It’s the way we can be completely unserious together, joke around, say the most random things and somehow turn an ordinary moment into something I end up remembering. I genuinely think those are some of the moments I treasure most, because they remind me that happiness doesn’t always have to come from something extraordinary. Sometimes it’s simply being with you, talking absolute nonsense, laughing until we can’t explain what we’re even laughing about anymore, and enjoying every second of it.
+    </p>
+
+    <p>
+      I love how we have our own little world sometimes, where the jokes only make sense to us, where one silly comment can turn into an entire conversation, and where something as simple as looking at each other can make us start laughing. I love those moments when we’re both being ridiculous, when we’re teasing each other, when one of us says something completely unexpected and the other just loses it. I hope you know that I don’t ever take those moments for granted. They might seem small when they’re happening, but to me they’re little pieces of happiness that make our memories what they are. I could spend hours remembering all the random things we’ve laughed about, and I know there will always be more silly moments waiting for us to make.
+    </p>
+
+    <p>
+      One thing I especially love is how we don’t always need a plan to have a good time. We don’t need everything to be organised or every second to be perfect. Sometimes the best moments happen when we’re just together, doing whatever comes to mind, making each other laugh and enjoying each other’s company. I love being able to be myself around you, to be silly without worrying about looking ridiculous, to make stupid jokes, to laugh at things that probably aren’t even funny, and to know that those moments are part of what makes us us. I hope you feel that same comfort with me, because I want you to always feel like you can be your completely genuine self around me. You never have to pretend to be someone else or feel like you need to act a certain way. I love the little things that make you Elodie, including the funny, random and wonderfully silly parts of you.
+    </p>
+
+    <p>
+      And honestly, I hope we never lose that side of us. I hope we never become so caught up in everyday life that we forget to laugh together. I hope we always find reasons to be silly, even on the most ordinary days. I hope we keep making inside jokes that get funnier every time we remember them, keep having conversations that go in a hundred different directions, and keep finding happiness in the smallest things. I want us to have so many memories that one day we can look back and spend an entire afternoon laughing about all the ridiculous things we’ve done and said. I want those memories to be the kind that make us smile without even realising it. The kind where we remember one tiny detail and suddenly we’re both laughing all over again.
+    </p>
+
+    <p>
+      I also love how laughter can make a moment feel lighter. Even when a day has been long, even when things haven’t gone exactly how we wanted, having a moment where we can laugh together means so much. I never want you to feel that you have to be happy every second around me. You can have quiet days, tired days, days where you don’t feel like talking much, and days where everything feels a little overwhelming. I want to be someone you can share all those different moments with, not just the exciting ones. I want to laugh with you when things are funny, listen when you need someone to hear you, and appreciate the peaceful moments when we don’t need to say very much at all. To me, enjoying someone’s company means appreciating every version of an ordinary day spent together.
+    </p>
+
+    <p>
+      Sometimes I think about how many memories we have yet to make, and it genuinely makes me excited. There are so many more conversations waiting to happen, so many more random jokes we haven’t made, so many more moments where we’ll probably end up laughing at something completely unexpected. There are places we haven’t visited together, things we haven’t tried, photographs we haven’t taken and stories we haven’t even created yet. And I hope that when those moments come, we remember to appreciate them while they’re happening. I don’t want to rush through the good times. I want to notice the little details, remember the funny comments, appreciate your smile and enjoy the time we get to spend together. Because one day, those ordinary moments will become the memories we look back on most fondly.
+    </p>
+
+    <p>
+      Elodie, I hope you understand that when I say I love spending time with you, I mean all of it. I mean the conversations that last ages, the random messages, the silly jokes, the playful teasing, the laughter, the quiet moments and even the times when we’re simply sitting together without needing to do anything special. I don’t need every moment to be some perfect romantic scene. Some of my favourite moments are probably the most ridiculous ones, because they’re real, they’re ours, and they remind me how lovely it is to have someone I can share that kind of happiness with. You make the simple things feel worth remembering, and that’s something I appreciate more than I can properly put into words.
+    </p>
+
+    <p>
+      If I could save every little moment where we’ve made each other laugh and put them all into a little collection, I think I’d have the biggest collection ever. I’d keep the random conversations, the silly expressions, the jokes that went too far, the moments where we couldn’t keep a straight face and all the little memories that might otherwise be forgotten. I’d keep them because they tell a story that belongs to us. They remind me that love isn’t only found in the grand gestures or the beautiful words people write. It’s also found in the everyday moments, in the effort to make each other smile, in being comfortable enough to be silly, and in choosing to enjoy the time we have together.
+    </p>
+
+    <p>
+      So here’s something I want you to remember: please never underestimate how much those little moments mean to me. Every laugh, every silly conversation and every memory we’ve made has its own special place in my heart. I hope we keep being two people who can laugh together over the smallest things, who can make ordinary days feel memorable and who never forget to enjoy each other’s company. I hope that years from now, we can still look back at our ridiculous jokes and laugh just as hard as we did the first time. And I hope there are countless more moments ahead where I get to look at you, hear you laugh and think to myself how lucky I am that we’ve made all these memories together.
+    </p>
+
+    <p>
+      Thank you for being part of my favourite little moments, Elodie. Thank you for the laughter, the silliness, the random conversations and all the happiness tucked into the smallest parts of our time together. I wouldn’t trade those memories for anything. And if there’s one thing I hope we always keep, it’s that little spark that makes us laugh together, even when absolutely nothing is going on.
+    </p>
+
+    <p>
+      Because sometimes my favourite thing in the whole world isn’t doing something special. It’s simply doing absolutely nothing special, as long as I’m sharing that moment with you.
+    </p>
+
+    <p>
+      I love you, Elodie. Here’s to all the silly memories we’ve made, and all the ones still waiting for us. ❤️
+    </p>
+
+    <div class="second-ending">
+      Our little world. ❤️<br>
+      <span style="font-size:20px;">And all the memories still to come.</span>
+    </div>
+
+  </article>
+
+  <div class="second-footer">
+    Made with love, just for you, Elodie ♡
+  </div>
+
+</section>
+
+
+<script>
+
+/* FLOATING HEARTS */
+
+function createHeart() {
+  const heart = document.createElement("div");
+
+  heart.className = "heart-particle";
+  heart.textContent = Math.random() > 0.5 ? "♡" : "♥";
+
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = (12 + Math.random() * 17) + "px";
+  heart.style.animationDuration = (8 + Math.random() * 7) + "s";
+
+  heart.style.color =
+    Math.random() > 0.5 ? "#e9a9c1" : "#d6b8f1";
+
+  document.body.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 16000);
+}
+
+setInterval(createHeart, 850);
+
+
+/* OPEN FIRST LETTER */
+
+function openFirstPage() {
+
+  document.getElementById("opening").style.display = "none";
+
+  const firstPage = document.getElementById("firstPage");
+
+  firstPage.style.display = "block";
+
+  window.scrollTo({
+    top: 0,
+    behavior: "instant"
+  });
+
+}
+
+
+/* OPEN ENVELOPE AND REVEAL SECOND PAGE */
+
+let envelopeOpened = false;
+
+function openSecondPage() {
+
+  if (envelopeOpened) return;
+
+  envelopeOpened = true;
+
+  const envelope = document.getElementById("envelopeButton");
+
+  envelope.classList.add("open");
+
+  setTimeout(() => {
+
+    const firstPage = document.getElementById("firstPage");
+    const secondPage = document.getElementById("secondPage");
+
+    firstPage.style.display = "none";
+    secondPage.style.display = "block";
+
+    window.scrollTo({
+      top: 0,
+      behavior: "instant"
+    });
+
+  }, 1200);
+
+}
+
+</script>
+
+</body>
+</html>
